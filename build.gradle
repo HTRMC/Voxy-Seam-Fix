@@ -9,6 +9,12 @@ base {
     archivesName = project.archives_base_name
 }
 
+sourceSets {
+  stub {
+    java.srcDir "src/stub/java"
+  }
+}
+
 repositories {
     exclusiveContent {
         forRepository {
@@ -28,6 +34,8 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
     implementation "maven.modrinth:voxy:${project.voxy_version}"
+
+    compileOnly sourceSets.stub.output
 
     runtimeOnly "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
     runtimeOnly "maven.modrinth:sodium:${project.sodium_version}"
